@@ -1,27 +1,35 @@
 void main(String[] args) {
+    //Creacion del escanner
     Scanner sc = new Scanner(System.in);
+    //inicializacion del array estatico que contiene los objetos Producto
     Producto[] listaProducto = new Producto[3];
+    //inicializacion del array dinamico que contiene los objetos Producto
     ArrayList<Producto> listaProductos = new ArrayList<>();
+    //inicialiazcion de variables
     String buscar;
     int opc;
+    //Inicializacion de productos para prueba
     Producto producto1 = new Producto("001", "a", 15);
     Producto producto2 = new Producto("002", "b", 25);
     Producto producto3 = new Producto("003", "c", 35);
-
+    //Agregacion de los objetos inicializados al array dinamico
     listaProductos.add(producto1);
     listaProductos.add(producto2);
     listaProductos.add(producto3);
-
+    //inicio del programa con do, para simular iteracion controlada por las opciones del menu
     do {
+        //Muestra del menu de opciones principal
         System.out.println("----------------GESTOR--------------");
         System.out.println("1. Crear Producto");
         System.out.println("2. Listar Productos");
         System.out.println("3. Buscar producto");
         System.out.println("4. Eliminar producto");
         System.out.println("0. Salir");
+        //lector de tipo String con conversion a tipo int para seleccionar opcion
         opc = Integer.parseInt(sc.nextLine());
-
+        //toma de decicion con switch para ingresar a las diferentes opciones
         switch (opc) {
+            //case 1 : Creacion y agregado de un nuevo producto al array dinamico
             case 1:
                 System.out.println("Ingrese codigo de producto:");
                 String codigo = sc.nextLine();
@@ -35,15 +43,20 @@ void main(String[] args) {
                 Producto producto = new Producto(codigo, nombre, precio);
                 listaProductos.add(producto);
                 break;
+            //case 2: Listado de los productos dentro del array dinamico
             case 2:
                 for (Producto p : listaProductos) {
                     System.out.println(p.getNombre());
                 }
                 break;
+            //case 3 : Busqueda de producto dentro del array dinamico
             case 3:
+                //uso de metodo try-catch para evitar la busqueda en caso de que el array no sea inicializado
                 try {
+                    //lectura del codigo que se intenta buscar
                     System.out.println("Ingrese codigo de producto:");
                     buscar = sc.nextLine();
+                    //busqueda con foreach dentro del array dinamico
                     for (Producto p : listaProductos) {
                         if (buscar.equalsIgnoreCase(p.getCodigo())) {
                             System.out.println("OBJETO ENCONTRADO!");
@@ -57,6 +70,7 @@ void main(String[] args) {
                     System.out.println("No hay objetos creados3");
                 }
                 break;
+            //case 4 : Busqueda y eliminacion de objeto
             case 4:
                 try {
                     System.out.println("------------ELIMINACION POR OBJETO----------");
@@ -80,6 +94,7 @@ void main(String[] args) {
                     System.out.println("No hay objetos creados3");
                 }
                 break;
+            //case 5f : Eliminacion haciendo uso del foreach, y un contador que busque el indice de la posicion del objeto
             case 5 :
                 try {
                     System.out.println("----------ELIMINACION X INDEX----------");
@@ -105,6 +120,7 @@ void main(String[] args) {
                     System.out.println("No hay objetos creados3");
                 }
                 break;
+            //opcion de default en caso el usuario ingrese otro valor diferente a los que el switch soporta
             default:
                 break;
         }
