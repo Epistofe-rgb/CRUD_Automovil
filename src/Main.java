@@ -8,6 +8,7 @@ void main(String[] args) {
     //inicialiazcion de variables
     String buscar;
     int opc;
+    boolean encontrado = false;
     //Inicializacion de productos para prueba
     Producto producto1 = new Producto("001", "a", 15);
     Producto producto2 = new Producto("002", "b", 25);
@@ -46,11 +47,15 @@ void main(String[] args) {
             //case 2: Listado de los productos dentro del array dinamico
             case 2:
                 for (Producto p : listaProductos) {
-                    System.out.println(p.getNombre());
+                    StringBuffer sb = new StringBuffer( "---------------------------");
+                    sb.append("\nCodigo : " + p.getCodigo() +"\nNombre del producto : " + p.getNombre());
+                    sb.append("\n Precio : " + p.getPrecio());
+                    System.out.println(sb);
                 }
                 break;
             //case 3 : Busqueda de producto dentro del array dinamico
             case 3:
+                encontrado = false;
                 //uso de metodo try-catch para evitar la busqueda en caso de que el array no sea inicializado
                 try {
                     //lectura del codigo que se intenta buscar
@@ -60,41 +65,49 @@ void main(String[] args) {
                     for (Producto p : listaProductos) {
                         if (buscar.equalsIgnoreCase(p.getCodigo())) {
                             System.out.println("OBJETO ENCONTRADO!");
-                            System.out.println("Codigo: " + p.getCodigo());
-                            System.out.println(p.getNombre());
-                        } else {
-                            System.out.println("error" + buscar);
+                            StringBuffer sb = new StringBuffer("Codigo: " + p.getCodigo());
+                            sb.append("\nNombre: " + p.getNombre());
+                            System.out.println(sb);
+                            encontrado = true;
                         }
                     }
+                    if(!encontrado){
+                        System.out.println("Objeto de codigo : " + buscar + " no encontrado");
+                    }
                 } catch (Exception e) {
-                    System.out.println("No hay objetos creados3");
+                    System.out.println("No hay objetos creados");
                 }
                 break;
             //case 4 : Busqueda y eliminacion de objeto
             case 4:
                 try {
+                    encontrado = false;
                     System.out.println("------------ELIMINACION POR OBJETO----------");
                     System.out.println("Ingrese codigo de producto:");
                     buscar = sc.nextLine();
                     for (Producto p : listaProductos) {
                         if (buscar.equalsIgnoreCase(p.getCodigo())) {
+                            encontrado = true;
                             System.out.println("OBJETO ENCONTRADO!");
                             System.out.println("Seguro que desea eliminar el producto " + p.getNombre());
-                            String aux = sc.nextLine();
-                            if (aux.equalsIgnoreCase("si")) {
+                            System.out.println("1) Si       2)No");
+                            int aux = Integer.parseInt(sc.nextLine());
+                            if (aux == 1) {
                                 listaProductos.remove(p);
+                                break;
                             } else {
                                 break;
                             }
-                        } else {
-                            System.out.println("error" + buscar);
                         }
+                    }
+                    if(!encontrado){
+                        System.out.println("Objeto de codigo : " + buscar + " no encontrado");
                     }
                 } catch (Exception e) {
                     System.out.println("No hay objetos creados3");
                 }
                 break;
-            //case 5f : Eliminacion haciendo uso del foreach, y un contador que busque el indice de la posicion del objeto
+            /*case 5f : Eliminacion haciendo uso del foreach, y un contador que busque el indice de la posicion del objeto
             case 5 :
                 try {
                     System.out.println("----------ELIMINACION X INDEX----------");
@@ -112,14 +125,14 @@ void main(String[] args) {
                                 break;
                             }
                         } else {
-                            System.out.println("error" + buscar);
+                            //System.out.println("error" + buscar);
                         }
                         contador++;
                     }
                 } catch (Exception e) {
                     System.out.println("No hay objetos creados3");
                 }
-                break;
+                break;*/
             //opcion de default en caso el usuario ingrese otro valor diferente a los que el switch soporta
             default:
                 break;
